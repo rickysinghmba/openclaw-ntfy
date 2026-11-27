@@ -4,7 +4,7 @@ Plans, not promises. Please open an issue if something here matters to you or is
 
 ## Now
 
-- Test with a self-hosted ntfy server and access tokens, and on Linux.
+- Test with a self-hosted ntfy server and access tokens.
 - Keep the ClawHub security scan clean.
 
 ## Next

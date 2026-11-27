@@ -13,9 +13,9 @@ or whenever you ask it to "let me know".
 ntfy is free and open source. Use the public ntfy.sh service, or run your own server so
 notifications stay on your network.
 
-> **Status: 0.1, early.** Tested on macOS with OpenClaw 2026.11.9: an agent turn found the tool,
-> called it, and the notification reached the server. Also sent through the public ntfy.sh
-> service. Not tested yet: a self-hosted ntfy server with access tokens, and Linux. Please
+> **Status: 0.1, early.** Tested with OpenClaw 2026.11.9 on macOS and, in CI, on Linux: an agent
+> turn found the tool, called it, and the notification reached the server. Also sent through the
+> public ntfy.sh service. Not tested yet: a self-hosted ntfy server with access tokens. Please
 > report what you find.
 
 ## Requirements
