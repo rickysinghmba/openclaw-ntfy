@@ -1,10 +1,4 @@
-<p align="center"><img src="assets/icon.svg" width="128" height="128" alt=""></p>
-
 # openclaw-ntfy
-
-[![CI](https://github.com/rickysinghmba/openclaw-ntfy/actions/workflows/ci.yml/badge.svg)](https://github.com/rickysinghmba/openclaw-ntfy/actions/workflows/ci.yml)
-[![ClawHub](https://img.shields.io/badge/ClawHub-plugin-22D3EE)](https://clawhub.ai/plugins/openclaw-ntfy)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Push notifications for [OpenClaw](https://openclaw.ai) through [ntfy](https://ntfy.sh). Your agent
 can notify your phone or desktop when a long task finishes, when something needs your attention,
@@ -12,6 +6,8 @@ or whenever you ask it to "let me know".
 
 ntfy is free and open source. Use the public ntfy.sh service, or run your own server so
 notifications stay on your network.
+
+[![CI](https://github.com/rickysinghmba/openclaw-ntfy/actions/workflows/ci.yml/badge.svg)](https://github.com/rickysinghmba/openclaw-ntfy/actions/workflows/ci.yml) [![ClawHub](https://img.shields.io/badge/ClawHub-plugin-22D3EE)](https://clawhub.ai/rickysinghmba/plugins/openclaw-ntfy) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 > **Status: 0.1, early.** Tested with OpenClaw 2026.11.9 on macOS and, in CI, on Linux: an agent
 > turn found the tool, called it, and the notification reached the server. Also sent through the
