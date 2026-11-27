@@ -115,6 +115,12 @@ Settings go under `plugins.entries.ntfy.config`. Only `topic` is needed.
 Anything the agent puts in a notification leaves your machine and goes to the ntfy server. With
 ntfy.sh, that is a public service, so don't use it for secrets.
 
+## Roadmap
+
+Planned next: action buttons on notifications, scheduled delivery ("remind me in 30 minutes"),
+file and image attachments, and Markdown formatting. See
+[ROADMAP.md](https://github.com/rickysinghmba/openclaw-ntfy/blob/main/ROADMAP.md) for the full list.
+
 ## Development
 
 ```bash
@@ -127,8 +133,7 @@ npm test
 [openclaw-plugin-testkit](https://github.com/rickysinghmba/openclaw-plugin-testkit) to install the
 plugin into a throwaway OpenClaw and run an agent turn with a stub model.
 
-This project is not affiliated with ntfy or OpenClaw. See the
-[roadmap](https://github.com/rickysinghmba/openclaw-ntfy/blob/main/ROADMAP.md) for what is planned.
+This project is not affiliated with ntfy or OpenClaw.
 
 ## License
 
