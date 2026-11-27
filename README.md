@@ -108,6 +108,8 @@ Settings go under `plugins.entries.ntfy.config`. Only `topic` is needed.
   sent to another host.
 - **Clear errors.** If the server refuses the token, rate limits you or can't be reached, the
   agent gets a message that says so, and can tell you.
+- **Server text is not trusted.** Nothing the ntfy server writes back is passed to the agent,
+  only status codes, so a hostile server can't plant instructions.
 - **Send only.** The plugin doesn't read notifications or subscribe to topics.
 
 Anything the agent puts in a notification leaves your machine and goes to the ntfy server. With

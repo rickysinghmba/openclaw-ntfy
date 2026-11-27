@@ -231,20 +231,23 @@ export async function sendNotification(
   }
 
   if (!response.ok) {
+    // Text from the server is never passed on: the result goes into the agent's
+    // context, and a hostile or compromised server could use it to plant
+    // instructions. Only ntfy's numeric error code is kept.
     let detail = "";
     try {
-      const data = (await response.json()) as { error?: unknown };
-      detail = typeof data.error === "string" ? `: ${data.error}` : "";
+      const data = (await response.json()) as { code?: unknown };
+      detail = Number.isInteger(data.code) && (data.code as number) >= 0 && (data.code as number) < 1_000_000 ? `, ntfy code ${data.code as number}` : "";
     } catch {
       // The server did not send JSON; the status code is enough.
     }
     if (response.status === 401 || response.status === 403) {
       throw new NtfyError(
-        `ntfy server refused the notification (${response.status})${detail}. Check the access token and that it may publish to "${topic}".`,
+        `ntfy server refused the notification (${response.status}${detail}). Check the access token and that it may publish to "${topic}".`,
       );
     }
     if (response.status === 429) {
-      throw new NtfyError(`ntfy server is rate limiting notifications (429)${detail}. Try again later.`);
+      throw new NtfyError(`ntfy server is rate limiting notifications (429${detail}). Try again later.`);
     }
     throw new NtfyError(`ntfy server answered ${response.status}${detail}.`);
   }
@@ -252,7 +255,8 @@ export async function sendNotification(
   let id: string | undefined;
   try {
     const data = (await response.json()) as { id?: unknown };
-    id = typeof data.id === "string" ? data.id : undefined;
+    // Accept only something shaped like an ntfy message id, for the same reason.
+    id = typeof data.id === "string" && /^[A-Za-z0-9_-]{1,32}$/.test(data.id) ? data.id : undefined;
   } catch {
     // A 2xx without JSON still means the message was accepted.
   }
