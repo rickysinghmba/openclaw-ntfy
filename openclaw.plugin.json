@@ -2,7 +2,7 @@
   "id": "ntfy",
   "name": "ntfy Push Notifications",
   "description": "Send push notifications to your phone or desktop through ntfy (ntfy.sh or a self-hosted server), for example when a long task finishes.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "configSchema": {
     "type": "object",
     "properties": {

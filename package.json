@@ -1,6 +1,6 @@
 {
   "name": "openclaw-ntfy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ntfy push notifications for OpenClaw: let your agent notify your phone or desktop when a task finishes, through ntfy.sh or your own self-hosted ntfy server.",
   "type": "module",
   "license": "MIT",
