@@ -1,0 +1,36 @@
+name: Bug report
+description: Something doesn't work as the README says it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked the agent, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: openclaw
+    attributes:
+      label: OpenClaw version
+      description: Output of `openclaw --version`.
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: ntfy server
+      placeholder: "ntfy.sh, or self-hosted ntfy 2.x"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error or logs
+      description: The error the agent reported, or relevant log lines. Remove access tokens and real topic names first.
+      render: text

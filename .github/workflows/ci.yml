@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      # The OpenClaw SDK is a peer dependency. Install it outside the project and link it
+      # in for the build; the same install runs the end-to-end test.
+      - name: Install OpenClaw 2026.11.9
+        run: |
+          npm install --prefix "$RUNNER_TEMP/openclaw" --ignore-scripts --no-audit --no-fund openclaw@2026.11.9
+          ln -s "$RUNNER_TEMP/openclaw/node_modules/openclaw" node_modules/openclaw
+      - run: npm test
+        env:
+          OPENCLAW_BIN: ${{ runner.temp }}/openclaw/node_modules/openclaw/openclaw.mjs

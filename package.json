@@ -1,0 +1,66 @@
+{
+  "name": "openclaw-ntfy",
+  "version": "0.1.0",
+  "description": "ntfy push notifications for OpenClaw: let your agent notify your phone or desktop when a task finishes, through ntfy.sh or your own self-hosted ntfy server.",
+  "type": "module",
+  "license": "MIT",
+  "author": "rickysinghmba",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rickysinghmba/openclaw-ntfy.git"
+  },
+  "homepage": "https://github.com/rickysinghmba/openclaw-ntfy#readme",
+  "bugs": {
+    "url": "https://github.com/rickysinghmba/openclaw-ntfy/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "ntfy",
+    "push-notifications",
+    "notifications",
+    "notify",
+    "alerts",
+    "self-hosted",
+    "phone"
+  ],
+  "files": [
+    "dist",
+    "assets",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "typebox": "^1.4.7"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.10.34"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "openclaw-plugin-testkit": "github:rickysinghmba/openclaw-plugin-testkit",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=24.16.0 <25 || >=26.1.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.10.34",
+      "minGatewayVersion": "2026.10.34"
+    },
+    "build": {
+      "openclawVersion": "2026.11.10",
+      "pluginSdkVersion": "2026.11.10"
+    }
+  }
+}

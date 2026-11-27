@@ -1,0 +1,80 @@
+{
+  "id": "ntfy",
+  "name": "ntfy Push Notifications",
+  "description": "Send push notifications to your phone or desktop through ntfy (ntfy.sh or a self-hosted server), for example when a long task finishes.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "server": {
+        "type": "string",
+        "description": "ntfy server address. Default: https://ntfy.sh. Use your own server's https address if you self-host."
+      },
+      "topic": {
+        "type": "string",
+        "description": "Topic your phone is subscribed to. Notifications go here unless another allowed topic is named."
+      },
+      "allowedTopics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Other topics the agent may send to. It can never send to a topic that is not listed."
+      },
+      "token": {
+        "type": "string",
+        "description": "Access token for a protected topic or server (sensitive). The NTFY_TOKEN environment variable also works."
+      },
+      "defaultPriority": {
+        "type": "string",
+        "description": "Priority when the agent does not choose one: min, low, default, high or urgent."
+      },
+      "defaultTags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Tags or emoji short codes added to every notification."
+      },
+      "allowInsecureHttp": {
+        "type": "boolean",
+        "description": "Allow a plain http server that is not on this machine. Leave off unless the network is trusted."
+      },
+      "timeoutSeconds": {
+        "type": "number",
+        "description": "How long to wait for the server. Default 15.",
+        "minimum": 1,
+        "maximum": 120
+      }
+    },
+    "additionalProperties": false
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "categories": [
+    "inbox-collaboration"
+  ],
+  "uiHints": {
+    "server": {
+      "label": "ntfy server",
+      "placeholder": "https://ntfy.sh"
+    },
+    "topic": {
+      "label": "Topic",
+      "placeholder": "my-openclaw-alerts-x7k2"
+    },
+    "token": {
+      "label": "Access token",
+      "sensitive": true
+    },
+    "allowedTopics": {
+      "label": "Other allowed topics"
+    }
+  },
+  "contracts": {
+    "tools": [
+      "ntfy_notify"
+    ]
+  }
+}

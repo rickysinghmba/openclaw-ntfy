@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="openclaw-ntfy icon">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#312E81"/>
+      <stop offset="1" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="bell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <!-- bell body -->
+  <path d="M256 108c-70 0-112 52-112 122v62l-36 52v20h296v-20l-36-52v-62c0-70-42-122-112-122z" fill="url(#bell)"/>
+  <!-- clapper -->
+  <path d="M212 388a44 44 0 0 0 88 0z" fill="url(#bell)"/>
+  <!-- notification dot -->
+  <circle cx="368" cy="144" r="58" fill="#1E1B4B"/>
+  <circle cx="368" cy="144" r="44" fill="#4ADE80"/>
+</svg>
