@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
-    "openclaw-plugin-testkit": "github:rickysinghmba/openclaw-plugin-testkit",
+    "openclaw-plugin-testkit": "^0.1.0",
     "typescript": "^5.9.3"
   },
   "engines": {

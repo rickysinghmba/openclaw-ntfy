@@ -130,7 +130,7 @@ npm test
 
 `npm test` runs the unit tests against a fake ntfy server. The end-to-end test runs when
 `OPENCLAW_BIN` points at an OpenClaw. It uses
-[openclaw-plugin-testkit](https://github.com/rickysinghmba/openclaw-plugin-testkit) to install the
+[openclaw-plugin-testkit](https://www.npmjs.com/package/openclaw-plugin-testkit) to install the
 plugin into a throwaway OpenClaw and run an agent turn with a stub model.
 
 This project is not affiliated with ntfy or OpenClaw.
