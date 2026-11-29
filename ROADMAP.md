@@ -2,6 +2,11 @@
 
 Plans, not promises. Please open an issue if something here matters to you or is missing.
 
+## Shipped
+
+- `ntfy_notify`: titles, priorities, tags and click links, to configured topics only.
+- An end-to-end test in a real OpenClaw on every change, on Linux.
+
 ## Now
 
 - Test with a self-hosted ntfy server and access tokens.
@@ -22,3 +27,4 @@ Plans, not promises. Please open an issue if something here matters to you or is
 
 - Other push services in this plugin. It does one thing; Gotify or Pushover would be separate
   plugins.
+- Letting the agent choose the server or an arbitrary topic.
